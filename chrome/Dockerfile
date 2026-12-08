@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # Google Chrome Stable for Linux is distributed for amd64.
 FROM debian:bookworm-slim
 
