@@ -28,6 +28,8 @@ export LC_ALL
 case $VNC_PASSWORD in
     *[![:print:]]*|?????????*) echo 'VNC_PASSWORD must be 1-8 printable ASCII bytes' >&2; exit 1 ;;
 esac
+# The desktop file chooser needs UTF-8 for non-ASCII filenames.
+export LC_ALL=C.UTF-8
 umask 077
 password=$VNC_PASSWORD
 unset VNC_PASSWORD
