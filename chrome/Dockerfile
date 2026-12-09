@@ -2,7 +2,7 @@ FROM debian:bookworm-slim
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl socat tini \
-        xvfb xauth x11vnc novnc websockify tigervnc-tools fonts-noto-cjk \
+        xvfb xauth openbox x11vnc novnc websockify tigervnc-tools fonts-noto-cjk \
     && curl -fsSL https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -o /tmp/chrome.deb \
     && apt-get install -y --no-install-recommends /tmp/chrome.deb \
     && rm -rf /tmp/chrome.deb /var/lib/apt/lists/* \

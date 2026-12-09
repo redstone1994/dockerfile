@@ -6,6 +6,7 @@ height=900
 
 case ${1-} in
     --desktop)
+        openbox --sm-disable &
         x11vnc -display "$DISPLAY" -localhost -rfbport 5900 -forever -shared -rfbauth "$2" &
         websockify --web=/usr/share/novnc 6080 127.0.0.1:5900 &
         socat TCP4-LISTEN:9222,bind=0.0.0.0,reuseaddr,fork TCP4:127.0.0.1:9223 &
