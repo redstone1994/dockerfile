@@ -14,6 +14,7 @@ case ${1-} in
             set -- "--user-agent=$CHROME_USER_AGENT"
         fi
         exec /usr/bin/google-chrome-stable --no-first-run --no-default-browser-check \
+            --hide-crash-restore-bubble \
             --disable-sync --disable-extensions --disable-background-mode \
             --window-size="$width,$height" --user-data-dir=/home/chrome/profile \
             --remote-debugging-address=127.0.0.1 --remote-debugging-port=9223 "$@" -- "${START_URL:-about:blank}"
