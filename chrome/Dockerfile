@@ -1,4 +1,3 @@
-# Google Chrome Stable for Linux is distributed for amd64.
 FROM debian:bookworm-slim
 
 RUN apt-get update \
@@ -7,7 +6,7 @@ RUN apt-get update \
     && curl -fsSL https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -o /tmp/chrome.deb \
     && apt-get install -y --no-install-recommends /tmp/chrome.deb \
     && rm -rf /tmp/chrome.deb /var/lib/apt/lists/* \
-    && useradd --uid 10001 --create-home chrome \
+    && useradd --uid 1000 --create-home chrome \
     && install -d -o chrome -g chrome -m 0700 /home/chrome/profile
 
 COPY --chmod=0755 start-chrome.sh /usr/local/bin/start-chrome
