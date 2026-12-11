@@ -16,5 +16,5 @@ VOLUME ["/home/chrome/profile"]
 # Publish both ports ONLY on host loopback; use SSH forwarding for remote access.
 # Open http://localhost:6080/vnc.html through the tunnel. VNC and CDP lack TLS.
 EXPOSE 6080 9222
-ENTRYPOINT ["/usr/bin/tini", "-g", "--"]
+ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["/usr/local/bin/start-chrome"]
